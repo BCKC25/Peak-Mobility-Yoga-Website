@@ -103,7 +103,10 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="/" class="brand">
-        <img src="assets/images/logo.png" alt="Peak Mobility Yoga logo" width="303" height="304" class="brand-logo" />
+        <picture>
+          <source srcset="assets/images/logo.webp" type="image/webp" />
+          <img src="assets/images/logo.png" alt="Peak Mobility Yoga logo" width="159" height="160" class="brand-logo" />
+        </picture>
       </a>
 
       <nav class="main-nav" id="main-nav">
@@ -154,7 +157,14 @@
           </div>
         </div>
 
-        <div class="hero-slideshow" id="hero-slideshow" role="region" aria-label="Studio photos" aria-roledescription="carousel"></div>
+        <div class="hero-slideshow" id="hero-slideshow" role="region" aria-label="Studio photos" aria-roledescription="carousel">
+          <div class="hero-slide is-active">
+            <picture>
+              <source srcset="assets/images/hero/studio-mats-day.webp" type="image/webp" />
+              <img src="assets/images/hero/studio-mats-day.jpg" alt="Studio photo 1" width="640" height="428" loading="eager" fetchpriority="high" />
+            </picture>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -439,7 +449,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="assets/images/logo.png" alt="Peak Mobility Yoga logo" width="303" height="304" class="footer-logo" />
+        <picture>
+          <source srcset="assets/images/logo.webp" type="image/webp" />
+          <img src="assets/images/logo.png" alt="Peak Mobility Yoga logo" width="159" height="160" class="footer-logo" />
+        </picture>
         <p>Affordable, welcoming yoga in Aiken, SC.</p>
       </div>
 

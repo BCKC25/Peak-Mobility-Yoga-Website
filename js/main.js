@@ -1,8 +1,10 @@
 // Hero photo slideshow — to add or remove a photo:
-// 1. Drop the image file into assets/images/hero/
+// 1. Drop the image file (plus a .webp version) into assets/images/hero/
 // 2. Add or remove its filename in this list (any order — it's shuffled below)
+// Note: studio-mats-day.jpg is the fixed first slide, hardcoded in index.html
+// (with fetchpriority="high") so it's discoverable without JS for LCP — it's
+// intentionally left out of this rotation list.
 const HERO_PHOTOS = [
-  "studio-mats-day.jpg",
   "studio-mats-night.jpg",
   "group-class-plank.jpg",
   "coach-side-plank.jpg",
@@ -42,32 +44,42 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const slideshow = document.getElementById("hero-slideshow");
-  if (slideshow && HERO_PHOTOS.length > 0) {
+  if (slideshow) {
+    // The first slide (studio-mats-day) is already in the static HTML for LCP.
+    // These are the rest of the rotation, appended after it, in random order.
     const photos = shuffle(HERO_PHOTOS);
+    const totalSlides = 1 + photos.length;
 
     photos.forEach((filename, index) => {
+      const basename = filename.replace(/\.jpg$/, "");
       const slide = document.createElement("div");
-      slide.className = "hero-slide" + (index === 0 ? " is-active" : "");
+      slide.className = "hero-slide";
+      const picture = document.createElement("picture");
+      const source = document.createElement("source");
+      source.srcset = `assets/images/hero/${basename}.webp`;
+      source.type = "image/webp";
       const img = document.createElement("img");
       img.src = `assets/images/hero/${filename}`;
-      img.alt = `Studio photo ${index + 1}`;
-      img.width = 1280;
-      img.height = 1600;
-      img.loading = index === 0 ? "eager" : "lazy";
-      slide.appendChild(img);
+      img.alt = `Studio photo ${index + 2}`;
+      img.width = 640;
+      img.height = 428;
+      img.loading = "lazy";
+      picture.appendChild(source);
+      picture.appendChild(img);
+      slide.appendChild(picture);
       slideshow.appendChild(slide);
     });
 
-    if (photos.length > 1) {
+    if (totalSlides > 1) {
       const dotsWrap = document.createElement("div");
       dotsWrap.className = "hero-slide-dots";
-      photos.forEach((_, index) => {
+      for (let index = 0; index < totalSlides; index++) {
         const dot = document.createElement("button");
         dot.type = "button";
         dot.className = "hero-slide-dot" + (index === 0 ? " is-active" : "");
         dot.setAttribute("aria-label", `Show photo ${index + 1}`);
         dotsWrap.appendChild(dot);
-      });
+      }
       slideshow.appendChild(dotsWrap);
     }
 
