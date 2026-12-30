@@ -11,6 +11,7 @@
     po_11kZQqxfyVKLWvXTSc: "Drop-In",
     po_11kZQqxfyVKLWvXTRb: "10-Pack",
     po_11kZQqxfyVKLWvXTYi: "Membership",
+    cntr_11kZQqxfyVKLWv1kqC: "Membership",
   };
 
   function productFromHref(href) {
